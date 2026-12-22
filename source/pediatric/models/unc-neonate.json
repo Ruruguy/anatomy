@@ -1,0 +1,20 @@
+{
+  "IMG_neuro_gray": {
+    "sha256": "446d0485340aabf2b1e0a62bba16a8c3df8121261731ff909f0eb80a1ad186b8",
+    "voxels": 153939,
+    "faces": 115000,
+    "edge": false
+  },
+  "IMG_neuro_white": {
+    "sha256": "446d0485340aabf2b1e0a62bba16a8c3df8121261731ff909f0eb80a1ad186b8",
+    "voxels": 130013,
+    "faces": 115000,
+    "edge": false
+  },
+  "IMG_neuro_csf": {
+    "sha256": "446d0485340aabf2b1e0a62bba16a8c3df8121261731ff909f0eb80a1ad186b8",
+    "voxels": 83194,
+    "faces": 115000,
+    "edge": false
+  }
+}

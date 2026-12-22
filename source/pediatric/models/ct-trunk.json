@@ -1,0 +1,446 @@
+{
+  "IMG_endo_adrenal_gland_left": {
+    "sha256": "19d862df70818e94935208f288961a34439b1494d5760393380cd1178c58fd76",
+    "voxels": 243,
+    "faces": 912,
+    "edge": false
+  },
+  "IMG_endo_adrenal_gland_right": {
+    "sha256": "be2db6580fc984a186edd22537f7710d51b8d65412ee7c1f65d288b83c2434e4",
+    "voxels": 200,
+    "faces": 792,
+    "edge": false
+  },
+  "IMG_heart_aorta": {
+    "sha256": "c3d71513d58c717866912c61bd2e43ef450905fc904572cf9e9cd1633a1d98ae",
+    "voxels": 4449,
+    "faces": 8500,
+    "edge": false
+  },
+  "IMG_neuro_brain": {
+    "sha256": "b3938c6b30dbe47f5f127d9b8e2b7535638f851bd38a49dc57fe011fe8eab0d8",
+    "voxels": 333190,
+    "faces": 55000,
+    "edge": false
+  },
+  "IMG_bone_clavicula_left": {
+    "sha256": "d4d9fc88cd3bebc4cee3885edc78dcdde299f97ae657e2652a5a52af5aaf0b3f",
+    "voxels": 1070,
+    "faces": 2912,
+    "edge": false
+  },
+  "IMG_bone_clavicula_right": {
+    "sha256": "52c3b84644b42c82da18a4c47839919c46bd52feac215915e64a19c6bfdc5734",
+    "voxels": 1002,
+    "faces": 2800,
+    "edge": false
+  },
+  "IMG_bone_costal_cartilages": {
+    "sha256": "e70133cc550a852211d8902f3ff012f67a932829dddd380f48aee3bfc9108dca",
+    "voxels": 3150,
+    "faces": 9000,
+    "edge": false
+  },
+  "IMG_bone_femur_left": {
+    "sha256": "4ab629f48cbe79958aa8fcb3dfdb1f7312e3a36bac4266e5a851a563c4d025aa",
+    "voxels": 25522,
+    "faces": 9000,
+    "edge": false
+  },
+  "IMG_bone_femur_right": {
+    "sha256": "19376c7ca0c8265fea80efd63f95bfa91dd51f79aefbd86c74c73a89a9f9483a",
+    "voxels": 24291,
+    "faces": 9000,
+    "edge": false
+  },
+  "IMG_heart_heart": {
+    "sha256": "964bd7e6e4a86539c1090e1858988c7aa06241d66fc6f6a05f38ad200045624c",
+    "voxels": 36933,
+    "faces": 21592,
+    "edge": false
+  },
+  "IMG_bone_hip_left": {
+    "sha256": "d79b4b1e92eb231a657a374e4bab71bb5c6da297896dd3640ea182b877e76967",
+    "voxels": 15878,
+    "faces": 9000,
+    "edge": false
+  },
+  "IMG_bone_hip_right": {
+    "sha256": "5c972efbc3ec5454566f5c554b19fcca738f5edd8bd3f99e1a24623da371b925",
+    "voxels": 14158,
+    "faces": 9000,
+    "edge": false
+  },
+  "IMG_bone_humerus_left": {
+    "sha256": "44c655ea884146830ba5b62a1681ef9a4e4b37b87e72b8ae86937e93bad1d043",
+    "voxels": 10126,
+    "faces": 9000,
+    "edge": false
+  },
+  "IMG_bone_humerus_right": {
+    "sha256": "c628aff28d41869243b12fdd1f52d11b130c86cf27378f53c79ead4d30091672",
+    "voxels": 9529,
+    "faces": 9000,
+    "edge": false
+  },
+  "IMG_heart_inferior_vena_cava": {
+    "sha256": "04a6d3e57eec526b880f45600784b2fe5997a52ed3e6cb58aa32056b2d5deb0a",
+    "voxels": 3646,
+    "faces": 5736,
+    "edge": false
+  },
+  "IMG_resp_lung_lower_lobe_left": {
+    "sha256": "81da604a04a90567547f1fa4a2c517bd148b3bb1dcfb830ae9140a8aeb4b386f",
+    "voxels": 36779,
+    "faces": 18000,
+    "edge": false
+  },
+  "IMG_resp_lung_lower_lobe_right": {
+    "sha256": "88d8791a310d61aa53b6aa00ea182f81ebef2f819c6d81283b2f96512b1860ee",
+    "voxels": 47463,
+    "faces": 18000,
+    "edge": false
+  },
+  "IMG_resp_lung_middle_lobe_right": {
+    "sha256": "9291da57ea15400f277462a12ccd38157cd2e6efffa4ec9833ba7ed49568505c",
+    "voxels": 18406,
+    "faces": 14272,
+    "edge": false
+  },
+  "IMG_resp_lung_upper_lobe_left": {
+    "sha256": "63b1efed5ee611946ac415feae104e92d7f7bb2619a80eeb016e5fae329c3965",
+    "voxels": 29194,
+    "faces": 18000,
+    "edge": false
+  },
+  "IMG_resp_lung_upper_lobe_right": {
+    "sha256": "7c82313d8caa11aa6344c2ef41e03057f09d3494027e20da6b52ddc897804703",
+    "voxels": 23830,
+    "faces": 16460,
+    "edge": false
+  },
+  "IMG_bone_rib_left_1": {
+    "sha256": "090d7c37d905ad2fc969c07c09d76d0263d4360d69698eb2826853ba82ba0546",
+    "voxels": 601,
+    "faces": 2212,
+    "edge": false
+  },
+  "IMG_bone_rib_left_10": {
+    "sha256": "5f1776355bdaf851b50acd1599d2e191c9b71da9a8bf01110df46891c390c2dc",
+    "voxels": 961,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_left_11": {
+    "sha256": "81887ae3960b19835c99189412238eba76f8c5dd75506460eccddb648794c808",
+    "voxels": 530,
+    "faces": 2140,
+    "edge": false
+  },
+  "IMG_bone_rib_left_2": {
+    "sha256": "f6a46a11017931ad7ac81b8e06a2cc9e8964d9fdeafa277542e14bab2610a25b",
+    "voxels": 693,
+    "faces": 2556,
+    "edge": false
+  },
+  "IMG_bone_rib_left_3": {
+    "sha256": "aae9fe101ba69f68e52e609e75106d15ff7d637cc1fff08134195b24d3b927d6",
+    "voxels": 903,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_left_4": {
+    "sha256": "9e10b62b7e058c27ffdeff44109bd12b6d94acc54b21c1f28590abc8755b9eb5",
+    "voxels": 1000,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_left_5": {
+    "sha256": "235dbb91114b4581250df5a4e7246642fae0f863c4043acc3da85eb293b129d8",
+    "voxels": 1796,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_left_6": {
+    "sha256": "6a98d23e8a5e9c92066168b1b0594312e4e63fb731759e33c2165bc008b08e99",
+    "voxels": 1767,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_left_7": {
+    "sha256": "eda93bdc1e2cdeb22c02a5343378efd94b5aa98589d83456479ea840df41fb8b",
+    "voxels": 2373,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_left_8": {
+    "sha256": "70972167e8c02b27d00e80997c75b506a92ccc9cd8be343a8c29d79784bfc160",
+    "voxels": 1520,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_left_9": {
+    "sha256": "fb0f3337e4024d87a8a4fe2cd344388ec53843fc95eee473cac95e9bb72e8889",
+    "voxels": 1101,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_right_1": {
+    "sha256": "08c278ca97ad2ab5831dfe5d2346e107e60ee1352c3cb3789ab19d05e619572a",
+    "voxels": 604,
+    "faces": 2160,
+    "edge": false
+  },
+  "IMG_bone_rib_right_10": {
+    "sha256": "9e4d3011a4397ff358fcd4b0aea8022e784294f634b53ab8cd790d744cfae304",
+    "voxels": 951,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_right_11": {
+    "sha256": "95c987360fd694949e9bd69868e9e4ad215a3f425ee08a50ef9fc1021ee2f5b7",
+    "voxels": 500,
+    "faces": 1956,
+    "edge": false
+  },
+  "IMG_bone_rib_right_2": {
+    "sha256": "bb22464bc8cf831ecb94c3b16aa09ba7b08a421024969ce34f28defb4aad69a7",
+    "voxels": 946,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_right_3": {
+    "sha256": "cf4c68dd5feb0f17084a68132874064de6fe2298f31815aeeee5b5e2f6f32554",
+    "voxels": 1324,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_right_4": {
+    "sha256": "a9342d5e7a0333296066f77afc2d7d90d235861e57be6e9108e1354b364fa51d",
+    "voxels": 1614,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_right_5": {
+    "sha256": "064dc4cbef8602560a05a4db3020ffcb02b882eaf685ef33e78998ef969929bf",
+    "voxels": 1830,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_right_6": {
+    "sha256": "1c5be24c02861dd56b0e5a51212f8d84e70155f9e3b71aaf8442eee52cf7e694",
+    "voxels": 2027,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_right_7": {
+    "sha256": "d66ab6bbfd226cddc26f1e88a1e281b56635da72c5a2727ef905134cc7f38a6d",
+    "voxels": 2029,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_right_8": {
+    "sha256": "f7b8e0d3c41f8b89b8c79e531d0b59fd300283ddf20e289f424c7b9635c18bf3",
+    "voxels": 1582,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_rib_right_9": {
+    "sha256": "18a5a8461430d84caf84b3b57fd2cac661c807b82b76791e9996754f8ba7cf6e",
+    "voxels": 1388,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_sacrum": {
+    "sha256": "9654897b69a9fd1ef46dc46d309205e4b008439e03f47397d0eb9adece10449f",
+    "voxels": 9119,
+    "faces": 9000,
+    "edge": false
+  },
+  "IMG_bone_scapula_left": {
+    "sha256": "5d9d59aced18be9db7029560824243545fc91b2cf21fa0191c2d68fccbde11b0",
+    "voxels": 5288,
+    "faces": 9000,
+    "edge": false
+  },
+  "IMG_bone_scapula_right": {
+    "sha256": "32ce6195b05acdcd24dc8108151a13d86119e784bf34b27069d59dc524caa4e2",
+    "voxels": 5453,
+    "faces": 9000,
+    "edge": false
+  },
+  "IMG_neuro_spinal_cord": {
+    "sha256": "60c88e839b7ccb8f34d8efc35b320e8491b9baad271b294b1e3f9624ab111d5b",
+    "voxels": 17936,
+    "faces": 12000,
+    "edge": false
+  },
+  "IMG_immune_spleen": {
+    "sha256": "255bcf496a78cee734d3bf27fd262fb8a69258d069592b3311c1b47bf6b5b7cd",
+    "voxels": 16388,
+    "faces": 6000,
+    "edge": false
+  },
+  "IMG_bone_sternum": {
+    "sha256": "d2ec10024f1e2049232ff4174679a57fa46e9e73994fdaaa44610f6edd76d95c",
+    "voxels": 2869,
+    "faces": 5004,
+    "edge": false
+  },
+  "IMG_heart_superior_vena_cava": {
+    "sha256": "7104be8373b2bc04651c0520dc2c88d17870c0634ed7b31f37f65dbe959d0d67",
+    "voxels": 365,
+    "faces": 852,
+    "edge": false
+  },
+  "IMG_resp_trachea": {
+    "sha256": "caf4607b8089f96a7a4a2bf5cebc5d74a30c764d07a92e1a30acf465d40e99c3",
+    "voxels": 1628,
+    "faces": 3640,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_C1": {
+    "sha256": "d5c7c0848446fac567ffefe402f660025afa45a885d393f932db23ca20da0e2f",
+    "voxels": 1689,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_C2": {
+    "sha256": "953dce120dfe90acda1629109433dfe462025def589a7dec7332e29e60585212",
+    "voxels": 1944,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_C3": {
+    "sha256": "2db264efbc0906e15740d79098f8af53e818d2fd527dab38e7a7cf9cf401eb12",
+    "voxels": 1191,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_C4": {
+    "sha256": "b6cbff8fda927b17e88bf9031170ab6236ad3ded2a7a77ee245d5ce89fd094ba",
+    "voxels": 957,
+    "faces": 2866,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_C5": {
+    "sha256": "0d9ca705aa2ba0e71956adde6f0cd8bdc8cbe6346e11f618a919ed324c8855f2",
+    "voxels": 1243,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_C6": {
+    "sha256": "d2ea221a639d43525c14b6a364b0b75dec2a601955254b9b2319ddeb3170bd6f",
+    "voxels": 1328,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_C7": {
+    "sha256": "5768041edc3cfac4136799a2131bf83770e1ff9e0a4f51fe002f24887be05c5d",
+    "voxels": 1804,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_L1": {
+    "sha256": "dcbce5c8244ef64e158d1a8a609c2ffdb99689be3eed5a18a0366a88590542b7",
+    "voxels": 3596,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_L2": {
+    "sha256": "19fa172bdad6643f0115b6fa46295cba3e55e1c65372519cfb70774004ff2705",
+    "voxels": 3830,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_L3": {
+    "sha256": "9a9931983b6c8d32f0e77970f724a13a0f3c0d408b40e33c8a2a0579d5918634",
+    "voxels": 3661,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_L4": {
+    "sha256": "3f2586eaa810743c7f063cd74b7dfcac48860786e52bd0d010a877471e34b086",
+    "voxels": 3493,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_L5": {
+    "sha256": "249a7680a1490fb426e69fe9638be6372192ae78384cc28f1162ae0c0ebb534a",
+    "voxels": 3333,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T1": {
+    "sha256": "833934bdec578e3297d8e1d6c1b94b2da49d3f2c91b306c1e1cb0a538cec64ce",
+    "voxels": 1886,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T10": {
+    "sha256": "fe3d583453e62cce89b7685a574bb22c5a2ace360d8103040cf2876134c5f17c",
+    "voxels": 2271,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T11": {
+    "sha256": "ba7bbd4ceb72db2061b8091ac13d80e76685d70a0c89886582e48897694c1c78",
+    "voxels": 2384,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T12": {
+    "sha256": "aefd87af4904b80741ebc93ffd310149151ac585df4d116c58fc553cdfaf1a77",
+    "voxels": 2729,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T2": {
+    "sha256": "14896c4e91c7c30f21c1b2ded50f65d8e5e8faa60e7fc67529dcf8cf0964ab0c",
+    "voxels": 1740,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T3": {
+    "sha256": "0522ea2e0316d90ca0a8116c546c881d154dd242f1620e61ac70a8fd00310758",
+    "voxels": 1718,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T4": {
+    "sha256": "dc7f15fc63692664131248ca90c02895b5fb9e49cd71d14cf6c73744ec514ffd",
+    "voxels": 1775,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T5": {
+    "sha256": "d2741c0f327be5d662fd8343360e3bef248edc697dcddfc7662e677fdfb4a020",
+    "voxels": 1919,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T6": {
+    "sha256": "fdb3b7d7fc25e22abca0897eb72437824295b06338f8be4d17d40e5da34e4f63",
+    "voxels": 1604,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T7": {
+    "sha256": "ffa9e98864f011d88a0010b73cfa131baf8ec9bdf4464d00217ff83b5a2523d5",
+    "voxels": 1980,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T8": {
+    "sha256": "e0ec95350c4ac8072149cf0427dc22ef8f9624cd792dd5f74f946541b3e45cd9",
+    "voxels": 3032,
+    "faces": 3000,
+    "edge": false
+  },
+  "IMG_bone_vertebrae_T9": {
+    "sha256": "d039c9eebda63cf1713888f9627e457f0a13b822f905f91b4b3ad265bb40f6a0",
+    "voxels": 2286,
+    "faces": 3000,
+    "edge": false
+  }
+}
