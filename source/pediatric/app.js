@@ -1,3 +1,19 @@
+import {refine} from 'refinement';
+let refined=true;
+const originals=new Map();
+function restoreSurfaces(){
+ for(const [mesh,g] of originals){mesh.geometry.dispose();mesh.geometry=g}
+ originals.clear();
+}
+function syncSurfaces(){
+ restoreSurfaces();
+ if(!refined||!importedMode||importedState?.reference!=='piper6'||!medicalGuides[topic]||isMedicalGuideActive())return;
+ for(const item of items)if(item.system===topic)item.object.traverse(mesh=>{
+  if(!mesh.isMesh||!mesh.geometry.index)return;
+  const g=mesh.geometry;
+  mesh.geometry=refine(g);originals.set(mesh,g);
+ });
+}
 import {medicalGuides,guideLesson,mountMedicalAtlas} from 'medical-guide';
 const medicalAssets=__MEDICAL_ASSETS__;
 let guidePreferred=true,atlasKey='',atlasController=null;
@@ -25,10 +41,11 @@ $('#about').onclick=()=>showModal(`<h2>模型範圍與資料來源</h2><p>本教
 $('#systems').innerHTML=topics.map(t=>`<button data-topic="${t.id}" aria-pressed="${t.id===topic}"><i style="background:${t.color}"></i>${t.name}</button>`).join('');
 function isMedicalGuideActive(){return guidePreferred&&!!medicalGuides[topic]}
 function syncMedicalGuide(){
+ syncSurfaces();
  const guide=medicalGuides[topic],active=isMedicalGuideActive(),modes=$('#reference-modes'),container=$('#medical-atlas');
  modes.hidden=!guide;container.hidden=!active;host.classList.toggle('atlas-active',active);
  $('#show-medical-guide').setAttribute('aria-pressed',active);$('#show-partial-source').setAttribute('aria-pressed',!!guide&&!active);
- $('#show-partial-source').disabled=!renderer||!root||age==='infant';
+ $('#show-partial-source').disabled=!renderer||!root||age==='infant'||!importedMode||importedState?.reference!=='piper6';
  if(active){if(atlasKey!==topic){atlasController=mountMedicalAtlas(container,topic,medicalAssets);atlasKey=topic}
   $('#age-label').textContent=(age==='infant'?'嬰兒':'兒童')+'教學 / 通用解剖參照';$('#scene-title').textContent=guide.title+' · '+guide.subtitle;$('#number').textContent='圖解';
   $('.stage-note').textContent='醫學原圖與中文導讀 · 通用解剖，不是兒童影像重建 · 可拖曳放大；下方有構造與兒科提醒';
@@ -77,7 +94,7 @@ function bone(item,a,b,r=.042,headScale=1.4){
   ell(item, a, [r*headScale, r*1.2, r*headScale], {color:'#eee7db', roughness:0.42});
   ell(item, b, [r*headScale, r*1.2, r*headScale], {color:'#eee7db', roughness:0.42});
 }
-function dispose(){document.querySelectorAll('[data-reference]').forEach(b=>b.setAttribute('aria-pressed','false'));surfaceStyle='atlas';$('#surface-style').setAttribute('aria-pressed','false');$('#surface-style').textContent='灰白標本';setReadableMaterial(root,false);readableMode=false;$('#readable-material').setAttribute('aria-pressed','false');disposeObject(root);root.clear();items=[];selected=null}
+function dispose(){restoreSurfaces();document.querySelectorAll('[data-reference]').forEach(b=>b.setAttribute('aria-pressed','false'));surfaceStyle='atlas';$('#surface-style').setAttribute('aria-pressed','false');$('#surface-style').textContent='灰白標本';setReadableMaterial(root,false);readableMode=false;$('#readable-material').setAttribute('aria-pressed','false');disposeObject(root);root.clear();items=[];selected=null}
 
 
 function buildModel(){
@@ -700,8 +717,23 @@ function applyReferenceVisibility(){
 function renderImportedKnowledge(){
  const m=importedState.metadata,ref=researchModels.find(r=>r.id===importedState.reference),scope=sourceScopeItems(),system=topicOf(topic),visibleCount=items.filter(i=>i.object.visible).length;
  $('#age-label').textContent='LOCAL MODEL / 本機匯入';$('#scene-title').textContent=m.title||importedState.entry;$('#number').textContent='本機';
- $('#knowledge').innerHTML=`<h2>${ref?escapeHTML(system.name)+'・來源模型':'我的模型教學包'}</h2>${ref?`<p id="source-filter-status" class="coverage" role="status">目前：${escapeHTML(system.name)} · 已顯示 ${visibleCount} 個分件。${topic==='all'?'總覽預設隱藏外層與重疊表面。':'清單僅列本系統構造，恢復顯示會保留系統篩選。'}${scope.length?'':'此來源未提供本系統的 3D 構造。'}</p>`:''}<p class="coverage">保留原模型形狀與分件，僅置中及等比縮放。${ref?'目前使用來源顯示色；可按「清晰材質」切換霧面顯示。':'預設使用淺粉色清晰材質；按下方「清晰材質」可切回原色。'}顏色只為便於觀察，不代表組織真實顏色。分件名稱由來源提供，尚未核對；單一網格不能自動分離器官。畫面不提供實際尺度量測。</p><label>選取構造<select id="part-select"><option value="">請選擇</option>${scope.map(i=>`<option value="${i.id}">${escapeHTML(i.name)}</option>`).join('')}</select></label><label>教學標籤<input id="part-label" disabled maxlength="150"></label><div class="focus-row"><button id="part-solo">單獨放大</button><button id="part-all">${ref?(topic==='all'?'恢復全身總覽':'恢復本系統'):'全部顯示'}</button></div><details><summary>逐件顯示／隱藏（${scope.length} 件）</summary><div class="part-list">${scope.map(i=>`<label><input type="checkbox" data-part="${i.id}" ${i.object.visible?'checked':''}> <span>${escapeHTML(i.name)}</span></label>`).join('')}</div></details><label>模型不透明度<input id="part-opacity" type="range" min="10" max="100" value="${importOpacity}"></label><details open><summary>來源與教學資料</summary>${[['title','模型名稱'],['age','來源年齡（未知請留白）'],['source','來源網址／文獻'],['author','作者'],['license','授權']].map(([key,label])=>`<label>${label}<input data-meta="${key}" maxlength="500" value="${escapeHTML(m[key])}"></label>`).join('')}<label>正常／病理（依來源記載）<select data-meta="status">${[['unknown','未確認'],['normal','來源標示正常'],['pathology','來源標示病理']].map(([k,v])=>`<option value="${k}" ${m.status===k?'selected':''}>${v}</option>`).join('')}</select></label><label>教學筆記<textarea data-meta="notes" maxlength="4000">${escapeHTML(m.notes)}</textarea></label></details><label>${ref?'選擇系統（同步篩選模型）':'搭配教學主題'}<select id="import-topic"><option value="">尚未指定</option>${topics.map(t=>`<option value="${t.id}" ${m.topic===t.id?'selected':''}>${t.name}</option>`).join('')}</select></label><div id="import-lesson"></div><button id="save-package">儲存模型教學包</button><p class="coverage">儲存包含原始模型、來源資料與標籤；不包含鏡頭、透明度或隱藏狀態。下載後請確認檔案已儲存。</p>`;
+ $('#knowledge').innerHTML=`<h2>${ref?escapeHTML(system.name)+'・來源模型':'我的模型教學包'}</h2>${ref?`<p id="source-filter-status" class="coverage" role="status">目前：${escapeHTML(system.name)} · 已顯示 ${visibleCount} 個分件。${topic==='all'?'總覽預設隱藏外層與重疊表面。':'清單僅列本系統構造，恢復顯示會保留系統篩選。'}${scope.length?'':'此來源未提供本系統的 3D 構造。'}</p>`:''}<p class="coverage">保留來源分件與原始頂點。${ref?'目前使用來源顯示色；可按「清晰材質」切換霧面顯示。':'預設使用淺粉色清晰材質；按下方「清晰材質」可切回原色。'}顏色只為便於觀察，不代表組織真實顏色。分件名稱由來源提供，尚未核對；單一網格不能自動分離器官。畫面不提供實際尺度量測。</p><label>選取構造<select id="part-select"><option value="">請選擇</option>${scope.map(i=>`<option value="${i.id}">${escapeHTML(i.name)}</option>`).join('')}</select></label><label>教學標籤<input id="part-label" disabled maxlength="150"></label><div class="focus-row"><button id="part-solo">單獨放大</button><button id="part-all">${ref?(topic==='all'?'恢復全身總覽':'恢復本系統'):'全部顯示'}</button></div><details><summary>逐件顯示／隱藏（${scope.length} 件）</summary><div class="part-list">${scope.map(i=>`<label><input type="checkbox" data-part="${i.id}" ${i.object.visible?'checked':''}> <span>${escapeHTML(i.name)}</span></label>`).join('')}</div></details><label>模型不透明度<input id="part-opacity" type="range" min="10" max="100" value="${importOpacity}"></label><details open><summary>來源與教學資料</summary>${[['title','模型名稱'],['age','來源年齡（未知請留白）'],['source','來源網址／文獻'],['author','作者'],['license','授權']].map(([key,label])=>`<label>${label}<input data-meta="${key}" maxlength="500" value="${escapeHTML(m[key])}"></label>`).join('')}<label>正常／病理（依來源記載）<select data-meta="status">${[['unknown','未確認'],['normal','來源標示正常'],['pathology','來源標示病理']].map(([k,v])=>`<option value="${k}" ${m.status===k?'selected':''}>${v}</option>`).join('')}</select></label><label>教學筆記<textarea data-meta="notes" maxlength="4000">${escapeHTML(m.notes)}</textarea></label></details><label>${ref?'選擇系統（同步篩選模型）':'搭配教學主題'}<select id="import-topic"><option value="">尚未指定</option>${topics.map(t=>`<option value="${t.id}" ${m.topic===t.id?'selected':''}>${t.name}</option>`).join('')}</select></label><div id="import-lesson"></div><button id="save-package">儲存模型教學包</button><p class="coverage">儲存包含原始模型、來源資料與標籤；不包含鏡頭、透明度或隱藏狀態。下載後請確認檔案已儲存。</p>`;
  if(ref){$('#age-label').textContent='RESEARCH SOURCE / '+ref.age;$('#scene-title').textContent=ref.title+' / '+system.name;$('#number').textContent='來源';$('#knowledge').innerHTML=(medicalGuides[topic]?`<div class="active-age"><div class="section-label">局部來源 3D，非完整系統</div><p>${medicalGuides[topic].coverage}</p></div>`:'')+`<article class="reference-coverage"><span class="topic-en">已替換為研究來源網格</span><h2>${escapeHTML(ref.title)}</h2><p>${escapeHTML(ref.scope)}</p><p><a href="${ref.source}" target="_blank" rel="noopener">模型原始來源</a> · ${escapeHTML(ref.license)}</p><p class="coverage">下方可選取原始分件、單獨放大、顯示／隱藏，也可保存含原始網格的教學包。授權與來源資訊需一起保留。</p></article>`+$('#knowledge').innerHTML}
+ if(ref?.id==='piper6'&&medicalGuides[topic]){
+  const panel=document.createElement('section');panel.className='active-age';
+  panel.innerHTML='<div class="section-label">6 歲局部 3D · 選擇構造單獨放大</div><div id="quick-parts" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"></div><button id="detail-mode"></button><p>曲面細化將每個三角面分為四個，以插值柔化輪廓。原始頂點不變，未增加影像資料或缺失器官。教學包保留原始網格。</p>';
+  $('#knowledge').prepend(panel);
+  const toggle=$('#detail-mode');
+  function refresh(){toggle.textContent=refined?'曲面細化中 · 查看原始網格':'原始網格 · 開啟曲面細化';toggle.setAttribute('aria-pressed',refined)}
+  toggle.onclick=()=>{refined=!refined;syncSurfaces();refresh()};refresh();
+  const names=items.map(i=>i.originalName);
+  for(const part of [...scope.filter(i=>referenceVisible(i.originalName,names,topic)),null]){
+   const b=document.createElement('button');b.textContent=part?part.name:'恢復本系統';
+   b.onclick=()=>{if(!part){$('#part-all').click();return}
+    items.forEach(i=>i.object.visible=i===part);choose(part);syncParts();fitVisible();updateLabels()};
+   $('#quick-parts').append(b);
+  }
+ }
  const lesson=()=>{const t=topicOf(m.topic);$('#import-lesson').innerHTML=t?`<h3>${t.name} · 教學文字</h3><p>${t.intro}</p><p><strong>嬰兒：</strong>${t.infant}</p><p><strong>兒童：</strong>${t.child}</p><p>${t.point}</p><p class="coverage">文字是既有通則，不代表本次匯入模型的年齡或診斷；模型方位依原檔，不自動判定解剖左右。</p><details><summary>教學資料來源</summary>${refs(t.refs)}</details>`:''};lesson();$('#import-topic').onchange=e=>{if(ref){setTopic(e.target.value||'all');return}m.topic=e.target.value;lesson()};
  $('#part-select').onchange=e=>choose(scope.find(i=>i.id===e.target.value)||null);
  $('#part-label').onchange=e=>{if(!selected)return;selected.name=e.target.value.trim()||selected.originalName;importedState.labels[selected.importKey]=selected.name;renderImportedKnowledge();choose(selected)};
@@ -728,7 +760,7 @@ async function importLocal(input,{sourceTopic=null}={}){
  ++loadSerial;dispose();importOpacity=100;importedState=state;importedMode=true;expanded=false;
  prepared.forEach((p,index)=>{const key='mesh-'+index,item=add(String(state.labels[key]||(state.reference?referenceLabel(p.name):p.name)).slice(0,150),'imported');item.originalName=p.name;item.importKey=key;item.object.add(p.mesh);p.mesh.userData.item=item});
  document.querySelectorAll('[data-topic],[data-age]').forEach(b=>b.setAttribute('aria-pressed','false'));$('#explode').disabled=true;$('#explode').setAttribute('aria-pressed','false');$('#explode').textContent='展開';$('#canvas-host .model-empty')?.remove();$('.stage-note').textContent='本機匯入 · 年齡與正常／病理狀態依來源記錄 · 尚未醫學核對';
- if(state.reference){topic=sourceTopic?sourceTopic():(topicOf(state.metadata.topic)?state.metadata.topic:'all');state.metadata.topic=topic;for(const i of items)i.system=referenceSystem(i.originalName);applyReferenceVisibility();document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.topic===topic))}updateLabels();renderKnowledge();setClarity(!state.reference);fitVisible();choose(null);ready=true;$('#loading')?.remove();$('#model-status').textContent=`已載入 ${result.meshes} 件、${Math.round(result.triangles).toLocaleString()} 個三角面。`;
+ if(state.reference){if(state.reference==='piper6')age='child';topic=sourceTopic?sourceTopic():(topicOf(state.metadata.topic)?state.metadata.topic:'all');state.metadata.topic=topic;for(const i of items)i.system=referenceSystem(i.originalName);applyReferenceVisibility();document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.topic===topic))}updateLabels();renderKnowledge();setClarity(!state.reference);fitVisible();choose(null);ready=true;$('#loading')?.remove();$('#model-status').textContent=`已載入 ${result.meshes} 件、${Math.round(result.triangles).toLocaleString()} 個三角面。`;
  }catch(error){if(serial===loadSerial&&ticket===importSerial)$('#model-status').textContent='模型未載入：'+error.message}
 }
 

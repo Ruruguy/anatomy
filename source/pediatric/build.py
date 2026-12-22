@@ -3,7 +3,7 @@ import base64,json,re,sys,shutil,hashlib
 web_output=Path(sys.argv[sys.argv.index('--web-output')+1]) if '--web-output' in sys.argv else None
 root=Path(__file__).resolve().parent
 imports={}
-for name,file in [('medical-guide','medical-guide.js'),('research-catalog','research-models.js'),('medical-rendering','../../site/rendering-profile.js'),('display-material','display-material.js'),('model-import','model-import.js'),('stl','vendor/STLLoader.js'),('three','vendor/three.module.js'),('three/core','vendor/three.core.js'),('orbit','vendor/OrbitControls.js'),('content','content.js'),('gltf','vendor/GLTFLoader.js'),('geometry-utils','vendor/BufferGeometryUtils.js')]:
+for name,file in [('refinement','refinement.js'),('medical-guide','medical-guide.js'),('research-catalog','research-models.js'),('medical-rendering','../../site/rendering-profile.js'),('display-material','display-material.js'),('model-import','model-import.js'),('stl','vendor/STLLoader.js'),('three','vendor/three.module.js'),('three/core','vendor/three.core.js'),('orbit','vendor/OrbitControls.js'),('content','content.js'),('gltf','vendor/GLTFLoader.js'),('geometry-utils','vendor/BufferGeometryUtils.js')]:
     source=(root/file).read_text().replace("'./three.core.js'","'three/core'").replace("'../utils/BufferGeometryUtils.js'","'geometry-utils'")
     imports[name]='data:text/javascript;base64,'+base64.b64encode(source.encode()).decode()
 medical_assets={}
