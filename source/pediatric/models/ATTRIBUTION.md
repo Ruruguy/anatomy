@@ -39,3 +39,7 @@ PIPER Child Pedestrian HBM 1.0.2；UCBL/Ifsttar、KTH、TU Berlin、PDB 等，�
 - urinary.jpg：National Institute of Diabetes and Digestive and Kidney Diseases, National Institutes of Health，完整尿路 · NIDDK。來源：https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-tract-how-it-works 。NIDDK Media Library：可免費引用，請保留來源。 https://www.niddk.nih.gov/news/media-library
 
 OpenStax 作者：J. Gordon Betts、Kelly A. Young、James A. Wise、Eddie Johnson、Brandon Poe、Dean H. Kruse、Oksana Korol、Jody E. Johnson、Mark Womble、Peter DeSaix；Anatomy and Physiology 2e（2022）。圖解素材及其衍生編排依 CC BY-NC-SA 4.0 分享；PIPER 與其他原有素材仍依各自授權。Access for free at https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction 。
+
+## 兒童腹部與骨盆 CT 重建
+Jakob Wasserthal, University Hospital Basel. Dataset with segmentations of 117 important anatomical structures in 1939 CT images, v3.0.0, [Zenodo](https://doi.org/10.5281/zenodo.22688904), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Wasserthal et al., 2023](https://doi.org/10.1148/ryai.230024).
+s1445 (6 years), 21 masks. Derived GLB under CC BY 4.0. Gaussian smoothing, marching cubes, decimation, teaching colors, recentered RAS to (-R,S,A). Padded scan boundaries are artificial closures. See models/ct-s1445.json for checksums. Rebuild with python3 tools/ctmesh.py MASK_FOLDER models/ct-s1445.glb using only the 21 named masks, numpy, nibabel, scipy, scikit-image, trimesh and fast-simplification.

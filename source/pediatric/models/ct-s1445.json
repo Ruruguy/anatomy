@@ -1,0 +1,128 @@
+{
+  "autochthon_left": {
+    "maskSHA256": "4a4a1e6e5f5c0d0f181f99497d4391c82f7f582538d2783f879dceb7f562af65",
+    "voxels": 32799,
+    "faces": 24000,
+    "boundary": true
+  },
+  "autochthon_right": {
+    "maskSHA256": "99293f2d1e14f0d4e27c4d9647408432d1cf29e0e619927ff22a7e42fea53d7b",
+    "voxels": 34072,
+    "faces": 24000,
+    "boundary": true
+  },
+  "colon": {
+    "maskSHA256": "e2a5e487ad7f48e45e611161021b9cff396a4881fd5a40c1126e185475c8cbf5",
+    "voxels": 99318,
+    "faces": 34906,
+    "boundary": true
+  },
+  "duodenum": {
+    "maskSHA256": "85b2fd5cbc4924d13e02f55748593661728bdc214a993139fbfeb6542b3e4fab",
+    "voxels": 6776,
+    "faces": 8976,
+    "boundary": false
+  },
+  "esophagus": {
+    "maskSHA256": "23995bbe2e990dd7c6e9e1ea596304f182435ec1a2c6e45fadd700c77f4ebaee",
+    "voxels": 1622,
+    "faces": 2736,
+    "boundary": true
+  },
+  "gallbladder": {
+    "maskSHA256": "70170af121a1973dfba6f2de4b5b23288fbd433bc31680ef41196efe60f4df9c",
+    "voxels": 5024,
+    "faces": 5284,
+    "boundary": false
+  },
+  "gluteus_maximus_left": {
+    "maskSHA256": "2e8d3fb9a9fc82d573c70c42934cb012934660929f2dfa86ad095cadda21b8dd",
+    "voxels": 32727,
+    "faces": 23808,
+    "boundary": true
+  },
+  "gluteus_maximus_right": {
+    "maskSHA256": "1bf69588b623e386163ff127ca27ae9f71cd902b1cf7d2849a3a094cf80fca62",
+    "voxels": 34354,
+    "faces": 24000,
+    "boundary": true
+  },
+  "gluteus_medius_left": {
+    "maskSHA256": "0f752ea5400bda0c2c21c8da972a86840930004a81d6796c5824629e50f27722",
+    "voxels": 17165,
+    "faces": 15104,
+    "boundary": false
+  },
+  "gluteus_medius_right": {
+    "maskSHA256": "198906f03d109c451e217924305916d464ed67c09bdd17fd9db62f66e70d0951",
+    "voxels": 16377,
+    "faces": 14536,
+    "boundary": false
+  },
+  "gluteus_minimus_left": {
+    "maskSHA256": "e84cf98791739a9310811b50980f76696a6bec2cd638e0e157631602cfa42a87",
+    "voxels": 4208,
+    "faces": 6120,
+    "boundary": false
+  },
+  "gluteus_minimus_right": {
+    "maskSHA256": "1772668248f9335cc76c6f0bc771c1737ec9b7ba084607b0ca37d54dc6604092",
+    "voxels": 4770,
+    "faces": 6840,
+    "boundary": false
+  },
+  "iliopsoas_left": {
+    "maskSHA256": "e913f18a2d9d2d1ae180aba5ff4f3d36996a55225c8c5f6bc2c4da1c65cb2a23",
+    "voxels": 20024,
+    "faces": 19908,
+    "boundary": false
+  },
+  "iliopsoas_right": {
+    "maskSHA256": "079231c7e3e762c4be5e59d3c571fc48ab595c858027679ef65e21e5458791ce",
+    "voxels": 20637,
+    "faces": 20896,
+    "boundary": false
+  },
+  "kidney_left": {
+    "maskSHA256": "2003249ba81b9754017322ec27c6fcc2fd45a50f746a04a8e6a49e68d16e2907",
+    "voxels": 19566,
+    "faces": 13536,
+    "boundary": false
+  },
+  "kidney_right": {
+    "maskSHA256": "a4bcc37c0fc070dcc4bcce72fbd600027e7ee5c0073dd68604f666123986496e",
+    "voxels": 18559,
+    "faces": 12804,
+    "boundary": false
+  },
+  "liver": {
+    "maskSHA256": "2dee2f6dda05fcfddc37e8510202246eac1879d6b44f040bf0c629bae7d29c67",
+    "voxels": 191109,
+    "faces": 26096,
+    "boundary": false
+  },
+  "pancreas": {
+    "maskSHA256": "02af9cfd35d5716f4fd2fd070c33200676630ae1dfc24e3f404ca42341df8d19",
+    "voxels": 10833,
+    "faces": 11948,
+    "boundary": false
+  },
+  "small_bowel": {
+    "maskSHA256": "f1f26584724c094ce35b0d88b430173724a59d155dd4314bbf19b350f28f8212",
+    "voxels": 181676,
+    "faces": 41186,
+    "boundary": false
+  },
+  "stomach": {
+    "maskSHA256": "a8b7587ad27f15bb68cc915dba2080977a53a9880026302488e58293ad59637b",
+    "voxels": 27272,
+    "faces": 19260,
+    "boundary": false
+  },
+  "urinary_bladder": {
+    "maskSHA256": "920e4e3e7222c1ca79458986987189075cb7df7b823f37518d22782c056f277e",
+    "voxels": 35662,
+    "faces": 22060,
+    "boundary": false
+  }
+}
